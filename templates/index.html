@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    index
+{% endblock %}
+
+{% block main %}
+    <div class="main-container">
+        <div class="container">    
+            <div class="habit-container">
+                <h3>Your Current Streaks!</h3>
+                <ul>
+                    {% for habit in habits %}
+                        <li>{{ habit['name'] }}: {{ habit['streak'] }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="habit-container">
+                <h3>Today's Habits:</h3>
+                <ul>
+                    {% for habit in habits %}
+                        {% if habit['logged_today'] %}
+                            <button>{{ habit['name'] }}</li>
+                        {% else %}
+                            <form action="/log_habit" method="POST">
+                                <input type="hidden" name="habit_id" value="{{ habit['id'] }}">
+                                <button type="submit">{{ habit['name'] }}</button>
+                            </form>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="additional-container">
+            <h4>Edit Tracked Habits</h4>
+            <form action="/add_habit" method="POST">
+                <div class="mb-3">
+                    <label for="habit" class="form-label">Add New Habit</label>
+                    <input type="text" class="form-control" id="habit" name="habit" required>
+                </div>
+                <button type="submit" class="btn btn-primary">submit</button>
+            </form>
+            <br>
+            <form action="/delete_habit" method="POST">
+                <div class="mb-3">
+                    <label for="habit" class="form-label">Delete a Habit</label>
+                    <select class="form-select" id="habit" name="habit" required>
+                        <option value="" selected disabled>select</option>
+                        {% for habit in habits %}
+                            <option value="{{ habit['name'] }}">{{ habit['name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">submit</button>
+
+            </form>
+        </div>
+    </div>
+{% endblock %}

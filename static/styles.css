@@ -1,0 +1,127 @@
+body {
+  background: linear-gradient(to right, #3b0834, #34495e); 
+  color: #ecf0f1; 
+  font-family: Arial, sans-serif;
+}
+
+.main-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 100vh;
+  padding-bottom: 5%;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 65%; /* Adjust the width as needed */
+}
+
+.habit-container {
+  background-color: #ffffff;
+  color:rgb(0, 0, 0);
+  font-size: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 20px; /* Space between the containers */
+  padding: 20px;
+  width: 100%; /* Full width within the container */
+  max-width: 2000px;
+}
+
+.additional-container {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  font-size: 1.5rem;
+  border-radius: 10px;
+  padding: 20px;
+  width: 30%; /* Adjust the width as needed */
+  max-width: 2000px;
+  margin-right: 3%;
+}
+
+.navbar-title {
+  font-size: 2.5rem; 
+  font-weight: bold;
+  position: absolute; 
+  left: 50%;
+  top: 15px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.navbar {
+  padding-top: 50px; 
+}
+
+.navbar-brand {
+  color: #ffffff;
+}
+
+.navbar-brand:hover {
+  color: #ffffff;
+}
+
+.navbar-nav .nav-link {
+  font-size: 1.5rem;
+  color: #ffffff; 
+}
+
+.navbar-nav .nav-link:hover {
+  color: #9b59b6; 
+}
+
+.navbar-text {
+  color: #ffffff;
+}
+
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-form {
+  background-color: #fff;
+  color: black;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-form h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-control {
+  margin-bottom: 15px;
+}
+
+.btn-login {
+  width: 100%;
+  background-color: #9b59b6;
+}
+
+
+@media (max-width: 768px) {
+  .navbar-title {
+    font-size: 1.5rem;
+  }
+  .login-container {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar-nav .nav-link {
+    font-size: 1.5 rem;
+    padding: 15px 20px;
+  }
+}
+
